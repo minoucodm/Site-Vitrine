@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Atelier Doré – Salon de Coiffure à Lyon</title>
+  <meta name="description" content="L'Atelier Doré, salon de coiffure haut de gamme à Lyon. Coupes, colorations, soins capillaires. Prenez rendez-vous en ligne." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #B8945C;
+      --gold-light: #D4AF78;
+      --gold-pale: #F5EDD8;
+      --dark: #1A1410;
+      --dark-mid: #2C2218;
+      --cream: #FAF6EE;
+      --muted: #7A6B58;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(250, 246, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184, 148, 92, 0.2);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--dark) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--dark);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--gold); }
+
+    .btn-secondary {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--gold); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark-mid);
+    }
+
+    .hero-image-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      left: -1.5rem;
+      background: var(--cream);
+      padding: 1.2rem 1.5rem;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .hero-badge .badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-badge .badge-text {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* SERVICES */
+    .section { padding: 7rem 5rem; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--dark);
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(184, 148, 92, 0.15);
+      border: 1px solid rgba(184, 148, 92, 0.15);
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover { background: var(--white); }
+
+    .service-icon {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-price {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--dark);
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .about-image {
+      min-height: 500px;
+      background: var(--dark-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+    }
+
+    .about-content {
+      padding: 6rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-content .section-tag { text-align: left; }
+
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-title em { font-style: italic; color: var(--gold-light); }
+
+    .about-text {
+      font-size: 0.9rem;
+      color: rgba(250,246,238,0.65);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250,246,238,0.5);
+    }
+
+    /* AVIS */
+    .avis { background: var(--white); }
+
+    .avis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .avis-card {
+      border: 1px solid rgba(184, 148, 92, 0.2);
+      padding: 2rem;
+      border-radius: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .avis-card:hover { border-color: var(--gold); }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .avis-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .avis-author {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* GALERIE */
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 6px;
+    }
+
+    .galerie-item {
+      overflow: hidden;
+      background: var(--dark-mid);
+      aspect-ratio: 1;
+    }
+
+    .galerie-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    .galerie-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, opacity 0.3s;
+      opacity: 0.88;
+    }
+
+    .galerie-item:hover .galerie-img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    /* RDVS */
+    .rdv {
+      background: var(--gold-pale);
+      text-align: center;
+      padding: 6rem 5rem;
+    }
+
+    .rdv-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .rdv-title em { font-style: italic; color: var(--gold); }
+
+    .rdv-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .rdv-form {
+      display: flex;
+      gap: 0;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    }
+
+    .rdv-input {
+      flex: 1;
+      padding: 1rem 1.3rem;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      background: var(--white);
+      outline: none;
+      color: var(--dark);
+    }
+
+    .rdv-btn {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      padding: 1rem 1.8rem;
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .rdv-btn:hover { background: var(--gold); }
+
+    .rdv-infos {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .rdv-info-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .rdv-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .rdv-info-value {
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(250,246,238,0.5);
+      padding: 3.5rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .footer-logo span { color: var(--gold-light); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250,246,238,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(250,246,238,0.3);
+    }
+
+    /* PLACEHOLDER IMAGES (SVG patterns) */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-mid);
+      color: rgba(184,148,92,0.3);
+      font-size: 2rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s; opacity: 0; }
+    .delay-2 { animation-delay: 0.3s; opacity: 0; }
+    .delay-3 { animation-delay: 0.45s; opacity: 0; }
+    .delay-4 { animation-delay: 0.6s; opacity: 0; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 320px; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-badge { left: 1rem; }
+      .section { padding: 4rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .avis-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .about-image { min-height: 280px; }
+      .about-content { padding: 3rem 1.5rem; }
+      .galerie-grid { grid-template-columns: repeat(2, 1fr); }
+      .galerie-item:first-child { grid-column: span 2; }
+      .rdv { padding: 4rem 1.5rem; }
+      .rdv-infos { flex-direction: column; gap: 1.2rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">L'Atelier <span>Doré</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Notre histoire</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#rdv" class="nav-cta">Réserver</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow fade-up">Salon de coiffure — Lyon 2e</p>
+      <h1 class="hero-title fade-up delay-1">
+        L'art de<br />sublimer <em>votre</em><br />beauté naturelle
+      </h1>
+      <p class="hero-desc fade-up delay-2">
+        Un espace dédié à votre bien-être capillaire. Coupes personnalisées, colorations végétales et soins d'exception dans un cadre intime et chaleureux.
+      </p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="#rdv" class="btn-primary">Prendre rendez-vous</a>
+        <a href="#services" class="btn-secondary">Découvrir nos soins</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-wrapper">
+        <!-- Image placeholder stylisée -->
+        <svg width="100%" height="100%" viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="600" height="750" fill="#2C2218"/>
+          <!-- Formes décoratives abstraites pour simuler une photo salon -->
+          <ellipse cx="300" cy="250" rx="160" ry="220" fill="#B8945C" opacity="0.12"/>
+          <rect x="80" y="80" width="440" height="590" rx="2" fill="none" stroke="#B8945C" stroke-width="0.5" opacity="0.3"/>
+          <line x1="80" y1="200" x2="520" y2="200" stroke="#B8945C" stroke-width="0.3" opacity="0.2"/>
+          <circle cx="300" cy="320" r="90" fill="none" stroke="#B8945C" stroke-width="0.5" opacity="0.25"/>
+          <!-- Silhouettes stylisées coiffure -->
+          <path d="M250 180 Q300 120 350 180 Q380 240 360 310 Q330 380 300 390 Q270 380 240 310 Q220 240 250 180Z" fill="#B8945C" opacity="0.18"/>
+          <rect x="270" y="390" width="60" height="180" rx="2" fill="#B8945C" opacity="0.1"/>
+          <!-- Texte déco -->
+          <text x="300" y="560" font-family="serif" font-size="14" fill="#B8945C" opacity="0.4" text-anchor="middle" letter-spacing="6">PHOTO DU SALON</text>
+          <text x="300" y="585" font-family="serif" font-size="10" fill="#B8945C" opacity="0.25" text-anchor="middle" letter-spacing="4">À REMPLACER</text>
+          <!-- Ligne dorée déco -->
+          <line x1="200" y1="605" x2="400" y2="605" stroke="#B8945C" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+        <div class="hero-badge fade-up delay-4">
+          <div class="badge-num">12+</div>
+          <div class="badge-text">ans d'expertise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <span class="section-tag">Ce que nous proposons</span>
+      <h2 class="section-title">Nos <em>prestations</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Coupe & Coiffage</h3>
+        <p class="service-desc">Coupe personnalisée adaptée à votre morphologie et à votre style de vie. Brushing, lissage ou mise en forme inclus.</p>
+        <span class="service-price">À partir de 45 €</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Coloration</h3>
+        <p class="service-desc">Colorations végétales et chimiques, balayages, mèches, tie-and-dye. Techniques douces pour sublimer votre couleur naturelle.</p>
+        <span class="service-price">À partir de 65 €</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Soins Capillaires</h3>
+        <p class="service-desc">Rituels réparateurs, lissage brésilien, kératine, soins hydratants pour cheveux abîmés ou secs. Un moment de pure détente.</p>
+        <span class="service-price">À partir de 55 €</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Chignons & Mariages</h3>
+        <p class="service-desc">Coiffures de cérémonie réalisées sur mesure : chignons, tresses, bouclages sophistiqués. Essai préalable recommandé.</p>
+        <span class="service-price">À partir de 80 €</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Barbe & Homme</h3>
+        <p class="service-desc">Coupe homme, dégradés, entretien de la barbe au rasoir traditionnel. Un espace dédié aux messieurs avec produits haut de gamme.</p>
+        <span class="service-price">À partir de 30 €</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3 class="service-name">Extensions</h3>
+        <p class="service-desc">Extensions naturelles par kératine ou clips, pose de rajouts. Consultation offerte pour choisir la méthode adaptée.</p>
+        <span class="service-price">À partir de 120 €</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="about" id="about">
+    <div class="about-image">
+      <svg width="100%" height="100%" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="600" fill="#1A1410"/>
+        <circle cx="250" cy="200" r="140" fill="#B8945C" opacity="0.07"/>
+        <rect x="60" y="60" width="380" height="480" rx="1" fill="none" stroke="#B8945C" stroke-width="0.5" opacity="0.2"/>
+        <!-- Ciseaux stylisés -->
+        <g transform="translate(250,220) rotate(-20)" opacity="0.35">
+          <circle cx="-25" cy="-25" r="18" fill="none" stroke="#B8945C" stroke-width="1.5"/>
+          <circle cx="25" cy="-25" r="18" fill="none" stroke="#B8945C" stroke-width="1.5"/>
+          <line x1="-12" y1="-12" x2="60" y2="80" stroke="#B8945C" stroke-width="1.5"/>
+          <line x1="12" y1="-12" x2="-60" y2="80" stroke="#B8945C" stroke-width="1.5"/>
+        </g>
+        <text x="250" y="450" font-family="serif" font-size="12" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="5">PHOTO ÉQUIPE</text>
+      </svg>
+    </div>
+    <div class="about-content">
+      <span class="section-tag">Notre histoire</span>
+      <h2 class="about-title">Fondé avec <em>passion</em>,<br />conduit par l'excellence</h2>
+      <p class="about-text">
+        L'Atelier Doré a ouvert ses portes en 2012 avec une conviction simple : chaque client mérite une attention totale et un résultat impeccable. Sophie Marchand, fondatrice et coiffeuse principale, a formé son œil à Paris avant de revenir à Lyon pour y créer un lieu à son image.
+      </p>
+      <p class="about-text">
+        Aujourd'hui, notre équipe de 4 coiffeurs partage cette exigence du détail. Nous utilisons exclusivement des marques respectueuses du cheveu et de l'environnement.
+      </p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">1 200+</div>
+          <div class="stat-label">clients fidèles</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9 ★</div>
+          <div class="stat-label">sur Google</div>
+        </div>
+        <div>
+          <div class="stat-num">12 ans</div>
+          <div class="stat-label">d'expérience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIE -->
+  <section class="section" id="galerie">
+    <div class="section-header">
+      <span class="section-tag">Notre travail</span>
+      <h2 class="section-title">La <em>galerie</em></h2>
+    </div>
+    <div class="galerie-grid">
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#2C2218"/>
+          <circle cx="200" cy="160" r="100" fill="#B8945C" opacity="0.1"/>
+          <text x="200" y="200" font-family="serif" font-size="11" fill="#B8945C" opacity="0.35" text-anchor="middle" letter-spacing="4">AVANT / APRÈS</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#1A1410"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">COLORATION</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#231B14"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">BALAYAGE</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#2C2218"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">COUPE FEMME</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#1A1410"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">CHIGNON</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#231B14"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">COUPE HOMME</text>
+        </svg>
+      </div>
+      <div class="galerie-item">
+        <svg width="100%" height="100%" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="300" fill="#2C2218"/>
+          <text x="150" y="155" font-family="serif" font-size="10" fill="#B8945C" opacity="0.3" text-anchor="middle" letter-spacing="3">MARIAGE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section class="section avis" id="avis">
+    <div class="section-header">
+      <span class="section-tag">Ce qu'ils disent</span>
+      <h2 class="section-title">Avis de nos <em>clients</em></h2>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card">
+        <div class="stars">★★★★★</div>
+        <p class="avis-text">« Sophie a parfaitement compris ce que je voulais. Résultat impeccable, atmosphère apaisante, je ne vais plus nulle part ailleurs. »</p>
+        <span class="avis-author">— Camille R. · Cliente depuis 3 ans</span>
+      </div>
+      <div class="avis-card">
+        <div class="stars">★★★★★</div>
+        <p class="avis-text">« La meilleure coiffure de ma vie pour mon mariage. L'équipe a été patiente, professionnelle et le résultat a dépassé mes attentes. »</p>
+        <span class="avis-author">— Marie-Laure D. · Mariée en juin 2024</span>
+      </div>
+      <div class="avis-card">
+        <div class="stars">★★★★★</div>
+        <p class="avis-text">« Un vrai moment de détente. Les conseils sont honnêtes, les produits de qualité et le prix très correct pour ce niveau de service. »</p>
+        <span class="avis-author">— Thomas B. · Client régulier</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RDV -->
+  <section class="rdv" id="rdv">
+    <h2 class="rdv-title">Prenez <em>rendez-vous</em><br />dès maintenant</h2>
+    <p class="rdv-subtitle">Réponse sous 24h — ou appelez-nous directement au 04 72 XX XX XX</p>
+    <div class="rdv-form">
+      <input type="email" class="rdv-input" placeholder="Votre adresse e-mail" />
+      <button class="rdv-btn">Réserver →</button>
+    </div>
+    <div class="rdv-infos">
+      <div class="rdv-info-item">
+        <span class="rdv-info-label">Adresse</span>
+        <span class="rdv-info-value">14 rue de la République, Lyon 2e</span>
+      </div>
+      <div class="rdv-info-item">
+        <span class="rdv-info-label">Horaires</span>
+        <span class="rdv-info-value">Mar–Sam · 9h–19h</span>
+      </div>
+      <div class="rdv-info-item">
+        <span class="rdv-info-label">Téléphone</span>
+        <span class="rdv-info-value">04 72 XX XX XX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">L'Atelier <span>Doré</span></div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#rdv">Contact</a></li>
+    </ul>
+    <span class="footer-copy">© 2025 L'Atelier Doré · Lyon</span>
+  </footer>
+
+</body>
+</html>
